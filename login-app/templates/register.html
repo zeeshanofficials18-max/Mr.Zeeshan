@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Molten Onyx Registration</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;800&family=JetBrains+Mono:wght@300&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #030303;
+            --onyx: #0a0a0b;
+            --surface: rgba(15, 15, 18, 0.7);
+            --accent: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.3);
+            --text-main: #f4f4f5;
+            --text-dim: #71717a;
+            --viscosity-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* Molten Animated Background */
+        .viscosity-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 50%, #0d0d12 0%, #030303 100%);
+        }
+
+        .blob {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+            filter: blur(80px);
+            border-radius: 50%;
+            opacity: 0.4;
+            animation: move 25s infinite alternate var(--viscosity-ease);
+        }
+
+        .blob-2 {
+            bottom: -10%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: linear-gradient(135deg, #4338ca 0%, #1e1b4b 100%);
+            opacity: 0.2;
+            animation: move 30s infinite alternate-reverse var(--viscosity-ease);
+        }
+
+        @keyframes move {
+            from { transform: translate(-10%, -10%) scale(1); }
+            to { transform: translate(10%, 10%) scale(1.2); }
+        }
+
+        /* Main Component */
+        .onyx-card {
+            position: relative;
+            width: 100%;
+            max-width: 440px;
+            padding: 3rem;
+            background: var(--surface);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border-radius: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: 
+                0 30px 60px -12px rgba(0, 0, 0, 0.5),
+                0 0 0 1px rgba(255, 255, 255, 0.03),
+                inset 0 1px 1px rgba(255, 255, 255, 0.05);
+            animation: card-reveal 1.2s var(--viscosity-ease);
+        }
+
+        @keyframes card-reveal {
+            from { opacity: 0; transform: translateY(30px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .header {
+            margin-bottom: 2.5rem;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(to bottom, #fff, #a1a1aa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header p {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* Form styling */
+        .input-wrapper {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .input-wrapper label {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--text-dim);
+            margin-bottom: 0.5rem;
+            margin-left: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 1.1rem 1.5rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.4s var(--viscosity-ease);
+            outline: none;
+        }
+
+        .input-field:focus {
+            background: rgba(0, 0, 0, 0.5);
+            border-color: var(--accent);
+            box-shadow: 0 0 20px var(--accent-glow);
+            transform: translateY(-2px);
+        }
+
+        /* The Button - Molten Liquid Effect */
+        .forge-btn {
+            width: 100%;
+            padding: 1.1rem;
+            margin-top: 1rem;
+            background: #fff;
+            color: #000;
+            border: none;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s var(--viscosity-ease);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.1);
+        }
+
+        .forge-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(99, 102, 241, 0.4);
+            background: var(--accent);
+            color: white;
+        }
+
+        .forge-btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .footer-links {
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .footer-links a {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--text-main);
+        }
+
+        /* Subtle Glow on the card corners */
+        .onyx-card::before {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: -1px;
+            right: -1px;
+            bottom: -1px;
+            border-radius: 40px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 40%, transparent 60%, rgba(255,255,255,0.05) 100%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="viscosity-bg">
+        <div class="blob"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <div class="onyx-card">
+        <div class="header">
+            <p>Initiate Protocol</p>
+            <h1>New Entity</h1>
+        </div>
+
+        <form method="POST" action="{{ url_for('register') }}">
+    <div class="input-wrapper">
+        <label for="username">Identity</label>
+        <input
+            type="text"
+            id="username"
+            name="username"
+            class="input-field"
+            placeholder="Username"
+            autocomplete="off"
+            required
+        >
+    </div>
+
+    <div class="input-wrapper">
+        <label for="email">Ether Address</label>
+        <input
+            type="email"
+            id="email"
+            name="email"
+            class="input-field"
+            placeholder="email@onyx.void"
+            autocomplete="off"
+            required
+        >
+    </div>
+
+    <div class="input-wrapper">
+        <label for="password">Cipher Key</label>
+        <input
+            type="password"
+            id="password"
+            name="password"
+            class="input-field"
+            placeholder="••••••••"
+            autocomplete="off"
+            required
+        >
+    </div>
+
+    <button type="submit" class="forge-btn">
+        Register 
+    </button>
+</form>
+
+
+
+        <div class="footer-links">
+    <a href="{{ url_for('login') }}" class="meta-link">
+        EXISTING_USER?
+    </a>
+</div>
+
+
+    <script>
+        // Viscous mouse tracking effect for subtle card tilt
+        const card = document.querySelector('.onyx-card');
+        
+        document.addEventListener('mousemove', (e) => {
+            const xAxis = (window.innerWidth / 2 - e.pageX) / 45;
+            const yAxis = (window.innerHeight / 2 - e.pageY) / 45;
+            card.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+        });
+
+        // Reset tilt on mouse out
+        document.addEventListener('mouseleave', () => {
+            card.style.transform = `rotateY(0deg) rotateX(0deg)`;
+            card.style.transition = "all 0.8s var(--viscosity-ease)";
+        });
+
+        document.addEventListener('mouseenter', () => {
+            card.style.transition = "none";
+        });
+    </script>
+</body>
+</html>
