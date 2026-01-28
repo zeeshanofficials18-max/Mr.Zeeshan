@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>IQ Estimator Quiz</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0b0f1a;
+      --card: #11162a;
+      --accent: #ff0000;
+      --accent-soft: rgba(255, 0, 0, 0.445);
+      --text: #e6e9f0;
+      --muted: #9aa4c7;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #141a3a, var(--bg));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      overflow: hidden;
+    }
+
+    .glow-bg {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, var(--accent-soft), transparent 60%);
+      filter: blur(80px);
+      animation: float 10s ease-in-out infinite alternate;
+      z-index: 0;
+    }
+
+    @keyframes float {
+      from { transform: translate(-50px, -50px); }
+      to { transform: translate(50px, 50px); }
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 90%;
+      max-width: 520px;
+      background: linear-gradient(180deg, #141a3a, var(--card));
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow:
+        0 0 25px rgba(255, 0, 0, 0.25),
+        inset 0 0 0 1px rgba(255, 0, 0, 0.15);
+      animation: fadeIn 0.8s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 10px;
+      font-weight: 600;
+      text-shadow: 0 0 12px var(--accent-soft);
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .question {
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+    }
+
+    .options {
+      display: grid;
+      gap: 14px;
+    }
+
+    .option {
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 16px;
+      padding: 14px 16px;
+      cursor: pointer;
+      border: 1px solid rgba(185, 4, 4, 0.15);
+      transition: all 0.25s ease;
+    }
+
+    .option:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 18px rgba(218, 7, 7, 0.35);
+      border-color: var(--accent);
+    }
+
+    .progress {
+      margin-top: 22px;
+      height: 6px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ff4f4f, #9b6cff);
+      box-shadow: 0 0 12px rgba(255, 0, 0, 0.6);
+      transition: width 0.4s ease;
+    }
+
+    .result {
+      text-align: center;
+      animation: fadeIn 0.8s ease;
+    }
+
+    .iq {
+      font-size: 3rem;
+      font-weight: 600;
+      margin: 10px 0;
+      color: var(--accent);
+      text-shadow: 0 0 20px rgba(255, 0, 0, 0.8);
+    }
+
+    .note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 16px;
+    }
+
+    button {
+      margin-top: 24px;
+      padding: 12px 22px;
+      border-radius: 20px;
+      border: none;
+      background: linear-gradient(90deg, #00151d, #9b6cff);
+      color: #0b0f1a;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(255, 0, 0, 0.6);
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="glow-bg"></div>
+
+  <div class="card" id="app">
+    <h1>IQ Quiz</h1>
+    <div class="subtitle">Logic • Pattern • Reasoning</div>
+
+    <div id="quiz"></div>
+    <div class="progress"><div class="progress-bar" id="bar"></div></div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        q: "What comes next in the sequence: 2, 6, 12, 20, ?",
+        options: ["28", "30", "32", "36"],
+        correct: 0
+      },
+      {
+        q: "If all Bloops are Razzies and all Razzies are Lazzies, are all Bloops Lazzies?",
+        options: ["Yes", "No", "Cannot be determined", "Only some are"],
+        correct: 0
+      },
+      {
+        q: "Which shape does not belong?",
+        options: ["Triangle", "Square", "Circle", "Cube"],
+        correct: 3
+      },
+      {
+        q: "Find the odd one out: 3, 5, 11, 14, 17",
+        options: ["3", "5", "11", "14", "17"],
+        correct: 3
+      },
+      {
+        q: "If you rearrange the letters 'CIFAIPC', you get the name of a:",
+        options: ["City", "Animal", "Ocean", "Country"],
+        correct: 1
+      },
+      {
+        q: "Which number is missing: 1, 4, 9, 16, ?",
+        options: ["20", "24", "25", "36"],
+        correct: 2
+      },
+      {
+        q: "A bat and a ball cost $1.10. The bat costs $1 more than the ball. How much is the ball?",
+        options: ["$0.10", "$0.05", "$0.15", "$0.01"],
+        correct: 1
+      },
+      {
+        q: "Which is the mirror image of 'b' ?",
+        options: ["d", "p", "q", "b"],
+        correct: 0
+      },
+      {
+        q: "If some Smigs are Nogs and no Nogs are Togs, are some Smigs Togs?",
+        options: ["Yes", "No", "Maybe", "Cannot be determined"],
+        correct: 1
+      },
+      {
+        q: "What comes next: A, D, G, J, ?",
+        options: ["K", "L", "M", "N"],
+        correct: 1
+      }
+    ];
+
+    let index = 0;
+    let score = 0;
+
+    const quiz = document.getElementById('quiz');
+    const bar = document.getElementById('bar');
+
+    function showQuestion() {
+      const q = questions[index];
+      quiz.innerHTML = `
+        <div class="question">${q.q}</div>
+        <div class="options">
+          ${q.options.map((o, i) => `
+            <div class="option" onclick="select(${i})">${o}</div>
+          `).join('')}
+        </div>
+      `;
+      bar.style.width = `${(index / questions.length) * 100}%`;
+    }
+
+    function select(i) {
+      if (i === questions[index].correct) score++;
+      index++;
+      if (index < questions.length) {
+        showQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      const percent = score / questions.length;
+      const iq = Math.round(85 + percent * 45); // approx IQ mapping
+
+      quiz.innerHTML = `
+        <div class="result">
+          <div>Your Estimated IQ</div>
+          <div class="iq">${iq}</div>
+          <div>Correct Answers: ${score} / ${questions.length}</div>
+          <div class="note">
+            This is an approximate estimation based on logic and reasoning questions.
+            It is not a clinical IQ test.
+          </div>
+          <button onclick="restart()">Restart Quiz</button>
+        </div>
+      `;
+      bar.style.width = `100%`;
+    }
+
+    function restart() {
+      index = 0;
+      score = 0;
+      showQuestion();
+    }
+
+    showQuestion();
+  </script>
+</body>
+</html>
